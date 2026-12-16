@@ -34,7 +34,7 @@ def part2(seed, start, length):
     )
 def main():
     seed, start, length = read_input("input.txt")
-    print("Part 1:", part1(seed, start, length))
-    print("Part 2:", part2(seed, start, length))
+    print("Parte 1:", part1(seed, start, length))
+    print("Parte 2:", part2(seed, start, length))
 if __name__ == "__main__":
     main()
