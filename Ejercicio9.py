@@ -36,7 +36,7 @@ def solve(filename):
     height = len(grid)
     width = len(grid[0])
     if any(len(row) != width for row in grid):
-        raise ValueError("The grid must be rectangular")
+        raise ValueError("El texto tiene que ser rectangular")
     candidates = {}
     for r in range(height):
         for c in range(width):
@@ -48,7 +48,7 @@ def solve(filename):
             elif cell == '.':
                 candidates[(r, c)] = set(shapes)
             else:
-                raise ValueError(f"Unknown tile: {cell}")
+                raise ValueError(f"Celda desconocida:{cell}")
     changed = True
     while changed:
         changed = False
@@ -85,7 +85,7 @@ def solve(filename):
                 changed = True
             if not valid_options:
                 raise ValueError(
-                    f"No valid shape at position {(r, c)}"
+                    f"La ubicacion {(r, c)} no es valida"
                 )
     total = 0
     result_grid = [
@@ -103,4 +103,4 @@ def solve(filename):
     return total
 if __name__ == "__main__":
     result = solve("input.txt")
-    print("\nPart 1:", result, "microseconds")
+    print("\nParte 1:", result, "microseconds")
