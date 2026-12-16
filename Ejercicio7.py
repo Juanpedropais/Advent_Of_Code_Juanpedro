@@ -45,7 +45,7 @@ def solve(instructions, target):
             names.add(item[3])
     names = sorted(names)
     if target not in names:
-        raise ValueError(f"Location {target} not found")
+        raise ValueError(f"Este archivo:{target} no se ha encontrado")
     index = {name: i for i, name in enumerate(names)}
     n = len(names)
     rows = []
@@ -106,15 +106,15 @@ def solve(instructions, target):
     for coefficients, rhs in rows:
         if all(v == 0 for v in coefficients):
             if rhs != (0, 0):
-                raise ValueError("Inconsistent equations")
+                raise ValueError("Ecuaciones Inconsistentes")
     target_col = index[target]
     if target_col not in pivot_rows:
-        raise ValueError("Target is not uniquely determined")
+        raise ValueError("El objetivo no ha sido determinado")
     coefficients, rhs = rows[pivot_rows[target_col]]
     for col, value in enumerate(coefficients):
         if col != target_col and value != 0:
             if col not in pivot_rows:
-                raise ValueError("Target is not uniquely determined")
+                raise ValueError("El objetivo no ha sido determinado")
     return rhs
 def format_result(result):
     x, y = result
