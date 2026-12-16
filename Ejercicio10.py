@@ -19,7 +19,7 @@ def prepare(grid):
     height = len(grid)
     width = len(grid[0])
     if any(len(row) != width for row in grid):
-        raise ValueError("Grid is not rectangular")
+        raise ValueError("El texto no es rectangular")
     walkable = set()
     robots = []
     shelters = set()
@@ -34,7 +34,7 @@ def prepare(grid):
             elif cell == "S":
                 shelters.add(pos)
     if len(robots) != len(shelters):
-        raise ValueError("Number of robots and shelters differs")
+        raise ValueError("El numero de robots y huecos difiere")
     return walkable, tuple(sorted(robots)), shelters
 def bfs(start, walkable):
     distances = {start: 0}
@@ -75,7 +75,7 @@ def part1(grid):
         dp = new_dp
     full_mask = (1 << len(shelters)) - 1
     if full_mask not in dp:
-        raise ValueError("No valid assignment exists")
+        raise ValueError("No existe asignamiento valido")
     return dp[full_mask]
 def part2(grid):
     walkable, robots, shelters = prepare(grid)
@@ -99,7 +99,7 @@ def part2(grid):
         return max(nearest.get(pos, float("inf")) for pos in state)
     start = tuple(sorted(robots))
     if heuristic(start) == float("inf"):
-        raise ValueError("A robot cannot reach any shelter")
+        raise ValueError("Un robot no puede alcanzar ninguna posicion")
     queue = []
     heappush(queue, (heuristic(start), 0, start))
     best = {start: 0}
@@ -145,11 +145,11 @@ def main():
         result2 = part2(grid)
         results1.append(result1)
         results2.append(result2)
-        print("  Part 1:", result1)
-        print("  Part 2:", result2)
+        print("Parte 1:", result1)
+        print("Parte 2:", result2)
     print("\n-------------------------")
-    print("PART 1:", prod(results1))
-    print("PART 2:", prod(results2))
+    print("PARTE 1:", prod(results1))
+    print("PARTE 2:", prod(results2))
     print("-------------------------")
 if __name__ == "__main__":
     main()
